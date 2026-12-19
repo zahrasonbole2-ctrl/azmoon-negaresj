@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>آزمون تعاملی نگارش دوم | درس ۱ تا ۹</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--ink:#243247;--muted:#718096;--paper:#fffdf8;--line:#e6e1d8;--blue:#276b8d;--teal:#2d8b83;--gold:#e7ad45;--pale:#edf6f6;--pink:#fff0eb}
+*{box-sizing:border-box}body{margin:0;background:#f2f5f7;color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif}
+body:before{content:"زهرا حیدری  •  آموزگار دوم دبستان";position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:0;font-size:clamp(22px,5vw,58px);font-weight:900;color:#245a70;opacity:.035;transform:rotate(-25deg);white-space:nowrap}
+.wrap{position:relative;z-index:1;max-width:900px;margin:22px auto;padding:0 14px}
+.sheet{background:var(--paper);border:1px solid #e8e4dc;border-radius:22px;box-shadow:0 12px 35px #20304012;overflow:hidden}
+.top{padding:26px 28px 20px;background:linear-gradient(135deg,#e8f4f3,#fff7e8);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.kicker{font-size:13px;color:var(--teal);font-weight:800;letter-spacing:.2px}
+h1{font-size:clamp(23px,4vw,32px);margin:7px 0 4px;color:#214c64}
+.sub{color:#617283;font-size:14px}
+.teacher{font-size:13px;font-weight:800;color:#37677b;background:#ffffffa8;padding:9px 13px;border-radius:12px}
+.content{padding:24px 28px 30px}
+.panel{border:1px solid var(--line);border-radius:16px;padding:20px;background:#fff;margin-bottom:16px}
+.panel h2{font-size:19px;margin:0 0 8px;color:#27566e}
+.note{font-size:13px;color:var(--muted);line-height:2}
+label{display:block;font-weight:700;font-size:14px;margin:13px 0 7px}
+input[type=text]{width:100%;padding:14px 13px;border:1.5px solid #d8e0e5;border-radius:12px;font:inherit;background:#fbfdff;outline:none}
+input:focus{border-color:var(--teal);box-shadow:0 0 0 3px #2d8b8318}
+.btn{border:0;border-radius:12px;padding:12px 20px;font:inherit;font-weight:800;cursor:pointer;background:var(--blue);color:white;box-shadow:0 4px 0 #174b66}
+.btn:disabled{opacity:.45;cursor:not-allowed}.btn.secondary{background:#e8f0f3;color:#28576d;box-shadow:0 4px 0 #d0e0e5}.btn.gold{background:#e7ad45;color:#473516;box-shadow:0 4px 0 #c48a2d}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.progressrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;font-size:13px;color:#637587;font-weight:700}
+.track{height:9px;background:#e8eef0;border-radius:99px;overflow:hidden;margin-bottom:18px}.fill{height:100%;width:0;background:linear-gradient(90deg,#2d8b83,#70b6a7);transition:width .25s}
+.qmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:800;color:#2d7773;background:#e8f5f2;padding:6px 10px;border-radius:9px}
+.qnum{font-size:12px;color:#778695}
+.question{font-size:19px;font-weight:800;line-height:2;margin:8px 0 17px}
+.context{background:#f5f8fa;border-right:4px solid #e7ad45;padding:12px 15px;border-radius:10px;line-height:2;margin:10px 0 15px;font-size:15px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.option{border:1.5px solid #dce5e8;border-radius:13px;padding:13px 14px;cursor:pointer;display:flex;gap:10px;align-items:center;background:white;min-height:56px;transition:.15s}
+.option:hover{border-color:#79aaa8;background:#f6fbfa}
+.option.selected{border-color:var(--teal);background:#eaf6f3;box-shadow:0 0 0 2px #2d8b8315}
+.bullet{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#edf1f3;color:#45616f;font-size:12px;font-weight:900;flex:none}
+.option.selected .bullet{background:var(--teal);color:white}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.hidden{display:none!important}
+.resulthead{text-align:center;padding:20px;background:linear-gradient(135deg,#eaf6f3,#fff7e8);border-radius:16px;margin-bottom:18px}
+.score{font-size:45px;font-weight:900;color:#24786f;line-height:1.3}
+.resulthead h2{margin:5px 0;color:#214c64}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
+.stat{background:#f5f8fa;border-radius:13px;padding:13px;text-align:center}.stat strong{display:block;font-size:22px;color:#285e75}.stat span{font-size:12px;color:#718096}
+.reportsec{border:1px solid var(--line);border-radius:14px;padding:15px;margin:12px 0;background:white}
+.reportsec h3{margin:0 0 10px;font-size:16px;color:#285e75}
+.barline{display:grid;grid-template-columns:105px 1fr 45px;gap:9px;align-items:center;margin:9px 0;font-size:12px}
+.bar{height:9px;background:#edf0f2;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:#56a69a;border-radius:20px}
+.good{color:#23766c}.weak{color:#b45b43}
+.feedback{line-height:2;font-size:14px}
+.foot{text-align:center;color:#8a969f;font-size:11px;padding:15px;border-top:1px dashed var(--line)}
+@media(max-width:600px){.content{padding:17px}.top{padding:20px}.options{grid-template-columns:1fr}.question{font-size:17px}.stats{grid-template-columns:1fr 1fr}.nav .btn{padding:11px 14px}}
+@media print{body{background:white}.wrap{max-width:none;margin:0;padding:0}.sheet{box-shadow:none;border:0;border-radius:0}.top{padding:10px 15px}.content{padding:15px}.no-print{display:none!important}body:before{opacity:.04}.reporthead{display:block!important}.reportsec{break-inside:avoid}.foot{padding:8px}}
+</style>
+</head>
+<body>
+<div class="wrap"><main class="sheet">
+<header class="top">
+ <div class="brand"><div><div class="kicker">ارزشیابی عملکردی • فارسی دوم دبستان</div><h1>آزمون نگارش | درس‌های ۱ تا ۹</h1><div class="sub">کاربرگ تعاملی با حال‌وهوای مداد و کاغذ</div></div><div class="teacher">طراح و آموزگار: زهرا حیدری</div></div>
+</header>
+<div class="content">
+<section id="start">
+ <div class="panel">
+  <h2>دانش‌آموز پرتلاش، خوش آمدی! 🌱</h2>
+  <div class="note">با دقّت سؤال‌ها را بخوان و بهترین پاسخ را انتخاب کن. آزمون شامل ۲۷ پرسش از مهارت‌های واژه‌سازی، کاربرد «این/آن»، بستگان مادری و پدری، جمله‌سازی و نشانه‌گذاری در محدوده‌ی درس‌های یک تا نه است. در پایان، کارنامه‌ی عملکردت را می‌بینی.</div>
+  <label for="student">نام و نام خانوادگی دانش‌آموز</label><input id="student" type="text" maxlength="60" placeholder="نامت را اینجا بنویس">
+  <label for="classroom">کلاس (اختیاری)</label><input id="classroom" type="text" maxlength="30" placeholder="مثلاً دوم صداقت">
+  <div class="actions"><button class="btn" id="begin">شروع آزمون</button></div>
+ </div>
+ <div class="note">راهنما: هر پرسش یک پاسخ درست دارد. امکان بازگشت و اصلاح پاسخ‌ها تا پیش از ثبت نهایی وجود دارد.</div>
+</section>
+<section id="quiz" class="hidden">
+ <div class="progressrow"><span id="studentLabel"></span><span id="counter"></span></div>
+ <div class="track"><div class="fill" id="progress"></div></div>
+ <div class="panel">
+  <div class="qmeta"><span class="tag" id="lesson"></span><span class="qnum" id="kind"></span></div>
+  <div class="question" id="question"></div>
+  <div class="context hidden" id="context"></div>
+  <div class="options" id="options"></div>
+  <div class="nav"><button class="btn secondary" id="prev">پرسش قبلی</button><button class="btn" id="next">پرسش بعدی</button></div>
+ </div>
+ <div class="note">پاسخ‌ها در همین صفحه نگهداری می‌شوند؛ پس از پایان، دکمه‌ی «ثبت آزمون و دیدن کارنامه» را بزن.</div>
+</section>
+<section id="result" class="hidden">
+ <div class="resulthead reporthead"><div class="kicker">کارنامه‌ی ارزشیابی نگارش</div><h2 id="reportName"></h2><div class="score" id="score"></div><div id="gradeText"></div></div>
+ <div class="stats">
+  <div class="stat"><strong id="correctN">۰</strong><span>پاسخ درست</span></div>
+  <div class="stat"><strong id="wrongN">۰</strong><span>پاسخ نادرست</span></div>
+  <div class="stat"><strong>۲۷</strong><span>تعداد پرسش‌ها</span></div>
+ </div>
+ <div class="reportsec"><h3>عملکرد در مهارت‌ها</h3><div id="skillReport"></div></div>
+ <div class="reportsec"><h3>عملکرد در درس‌ها</h3><div id="lessonReport"></div></div>
+ <div class="reportsec"><h3>نقاط قوت و زمینه‌های نیازمند تمرین</h3><div id="feedback" class="feedback"></div></div>
+ <div class="actions no-print"><button class="btn gold" id="pdf">دریافت کارنامه PDF / چاپ</button><button class="btn secondary" id="again">آزمون دوباره</button></div>
+ <div class="note no-print">برای ذخیره‌ی فایل PDF، در پنجره‌ی چاپ دستگاه، گزینه‌ی «ذخیره به‌صورت PDF» را انتخاب کن.</div>
+</section>
+</div>
+<footer class="foot">زهرا حیدری | آموزگار دوم دبستان • آزمون نگارش دوم، درس‌های ۱ تا ۹</footer>
+</main></div>
+<script>
+const questions = [
+{l:1,s:"رابطه‌ی خانوادگی",q:"مریم می‌گوید: «زهرا دخترخاله‌ی من است.» مادرِ زهرا، چه نسبتی با مادرِ مریم دارد؟",o:["خواهر","دختر","مادرشوهر","مادربزرگ"],a:0},
+{l:1,s:"رابطه‌ی خانوادگی",q:"پسرخاله‌ی علی از بستگان کدام طرف خانواده‌ی اوست؟",o:["طرف مادری","طرف پدری","خانواده‌ی همسایه","دوستان خانواده"],a:0},
+{l:1,s:"کاربرد واژه در جمله",q:"کدام جمله درباره‌ی کتابخانه‌ی کلاس، کامل و روشن است؟",o:["دانش‌آموزان کتاب‌های کتابخانه را با دقّت نگهداری می‌کنند.","کتابخانه‌ی کلاس و کتاب‌ها.","دانش‌آموزان با دقّت کتاب.","کتاب‌ها نگهداری و کلاس."],a:0},
+{l:2,s:"رابطه‌ی خانوادگی",q:"عمه‌ی سارا، خواهرِ چه کسی است؟",o:["پدر سارا","مادر سارا","برادر سارا","پدربزرگ سارا"],a:0},
+{l:2,s:"رابطه‌ی خانوادگی",q:"داییِ امیر، برادرِ چه کسی است؟",o:["مادر امیر","پدر امیر","خواهر امیر","پدربزرگ پدری امیر"],a:0},
+{l:2,s:"نشانه‌گذاری",q:"کدام نشانه برای پایان این پرسش مناسب است؟ «مسجد محله‌ی ما کجاست»",o:["؟","!","،","."],a:0},
+{l:3,s:"کاربرد این و آن",q:"سارا در کنار یک درخت ایستاده و به همان درخت اشاره می‌کند. کدام عبارت درست است؟",o:["این درخت","آن درخت","آن‌ها درخت","این‌ها درخت"],a:0,context:"موقعیت: درخت کنار سارا و نزدیک دست اوست."},
+{l:3,s:"کاربرد این و آن",q:"کتابی در انتهای کلاس و دور از دانش‌آموز قرار دارد. کدام عبارت مناسب‌تر است؟",o:["آن کتاب","این کتاب","این‌ها کتاب","آن‌ها کتاب"],a:0,context:"موقعیت: کتاب دور است و دانش‌آموز با دست به آن اشاره می‌کند."},
+{l:3,s:"کاربرد این و آن",q:"اگر دانش‌آموز از کنار درخت به طرف دیگر کلاس برود و درخت از او دور شود، کدام عبارت مناسب‌تر می‌شود؟",o:["آن درخت","این درخت","این کتاب","این‌ها درخت"],a:0},
+{l:4,s:"ساخت واژه با «ها»",q:"کدام گزینه نشان می‌دهد بیش از یک درخت وجود دارد؟",o:["درخت‌ها","درختی","درخت","درختچه"],a:0},
+{l:4,s:"ساخت واژه با «ها»",q:"با افزودن «ها» به واژه‌ی «کتاب»، کدام شکل درست ساخته می‌شود؟",o:["کتاب‌ها","کتابی","کتابه","کتاب‌ای"],a:0},
+{l:4,s:"جمله‌سازی",q:"کدام جمله از نظر ترتیب واژه‌ها درست است؟",o:["خرگوش‌ها هر روز به مدرسه می‌روند.","هر روز مدرسه خرگوش‌ها به.","می‌روند به خرگوش‌ها هر روز مدرسه.","مدرسه هر روز می‌روند خرگوش‌ها به."],a:0},
+{l:5,s:"ساخت واژه با «ی»",q:"با افزودن صدای «ی» به پایان واژه‌ی «کوه»، کدام واژه ساخته می‌شود؟",o:["کوهی","کوه‌ها","کوهان","کوهچه"],a:0},
+{l:5,s:"ساخت واژه با «ی»",q:"کدام واژه مانند «کوهی» ساخته شده است؟",o:["دشتی","کتاب‌ها","درخت‌ها","خانه‌ها"],a:0},
+{l:5,s:"درک جمله",q:"چوپان درستکار گوسفندی را که از گله دور شده است پیدا می‌کند. بهترین کار او چیست؟",o:["گوسفند را به گله برگرداند.","گوسفند را برای خودش نگه دارد.","گوسفند را رها کند.","گوسفند را به کسی بفروشد."],a:0},
+{l:6,s:"ساخت واژه با «ای»",q:"کدام شکل برای کامل کردن جمله درست است؟ «او دانش‌آموزِ ... است.» (ساده)",o:["ساده‌ای","ساده‌ها","سادهی","سادگان"],a:0},
+{l:6,s:"تشخیص کاربرد «ی»",q:"کدام جمله درست نوشته شده است؟",o:["در راه، کوهی بلند دیدیم.","در راه، کوه‌ها بلند دیدیم.","در راه، کوه ای بلند دیدیم.","در راه، کوهی‌ها بلند دیدیم."],a:0},
+{l:6,s:"انتخاب واژه‌ی مناسب",q:"کدام واژه جمله را درست کامل می‌کند؟ «نوشا با ... به دوستش کمک کرد.»",o:["مهربانی","مهربان‌ها","مهربان‌ای","مهربانی‌ها"],a:0},
+{l:7,s:"رابطه‌ی واژه‌ها",q:"کدام واژه به معنی چند دوست است؟",o:["دوستان","دوستی","دوستدار","دوستانه"],a:0},
+{l:7,s:"جمله‌سازی",q:"کدام جمله پیام دوستی را بهتر و روشن‌تر بیان می‌کند؟",o:["دوستان هنگام نیاز به یکدیگر کمک می‌کنند.","دوستان هنگام نیاز یکدیگر.","کمک دوستان و نیاز.","یکدیگر دوستان هنگام."],a:0},
+{l:7,s:"نشانه‌گذاری",q:"در جمله‌ی «علی گفت: من امروز به کتابخانه می‌روم» کدام نشانه پس از «گفت» آمده است؟",o:["دونقطه (:)","ویرگول (،)","علامت پرسش (؟)","علامت تعجب (!)"],a:0},
+{l:8,s:"ساخت واژه با «ای»",q:"کدام گزینه مانند «خانه‌ای» ساخته شده است؟",o:["نامه‌ای","خانه‌ها","خانه‌دار","خانه‌مان"],a:0},
+{l:8,s:"انتخاب واژه در جمله",q:"کدام واژه جمله را درست کامل می‌کند؟ «مادر برای مهمان‌ها اتاقِ ... آماده کرد.»",o:["تمیزی","تمیزها","تمیز‌ای","تمیزان"],a:0},
+{l:8,s:"درک و دریافت",q:"کسی که از همه مهربان‌تر است، هنگام دیدن ناراحتی دوستش چه می‌کند؟",o:["با او همدلی می‌کند و کمکش می‌کند.","به ناراحتی او می‌خندد.","او را تنها می‌گذارد.","با او دعوا می‌کند."],a:0},
+{l:9,s:"ساخت واژه با «ها»",q:"کدام گزینه به معنی چند زائر است؟",o:["زائرها","زیارتی","زائرانه","زیارتگاه"],a:0},
+{l:9,s:"جمله‌سازی",q:"کدام جمله درباره‌ی زیارت، کامل و درست است؟",o:["ما با خانواده به زیارت رفتیم.","ما خانواده زیارت.","به رفتیم ما خانواده.","زیارت با ما خانواده."],a:0},
+{l:9,s:"نشانه‌گذاری",q:"کدام نشانه جمله‌ی «چه زیارت دل‌نشینی!» را درست به پایان می‌رساند؟",o:["!","؟","،","."],a:0}
+];
+// ترتیب گزینه‌ها در هر سؤال به‌صورت تصادفیِ ثابت در هر بار اجرا جابه‌جا می‌شود.
+let order=[], answers=Array(questions.length).fill(null), index=0, student="", classroom="";
+const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+const $=id=>document.getElementById(id);
+function shuffleQuestion(q){let a=q.o.map((t,i)=>({t,correct:i===q.a}));for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function begin(){student=$("student").value.trim();if(!student){alert("لطفاً نام دانش‌آموز را وارد کن.");$("student").focus();return}classroom=$("classroom").value.trim();order=questions.map(shuffleQuestion);$("start").classList.add("hidden");$("quiz").classList.remove("hidden");$("studentLabel").textContent="دانش‌آموز: "+student;render()}
+function render(){let q=questions[index];$("counter").textContent=`پرسش ${fa(index+1)} از ${fa(questions.length)}`;$("progress").style.width=((index+1)/questions.length*100)+"%";$("lesson").textContent="درس "+fa(q.l);$("kind").textContent="مهارت: "+q.s;$("question").textContent=q.q;$("context").textContent=q.context||"";$("context").classList.toggle("hidden",!q.context);$("options").innerHTML="";
+order[index].forEach((opt,i)=>{let b=document.createElement("button");b.type="button";b.className="option"+(answers[index]===i?" selected":"");b.innerHTML=`<span class="bullet">${["الف","ب","پ","ت"][i]}</span><span></span>`;b.querySelector("span:last-child").textContent=opt.t;b.onclick=()=>{answers[index]=i;render()};$("options").appendChild(b)});
+$("prev").disabled=index===0;$("next").textContent=index===questions.length-1?"ثبت آزمون و دیدن کارنامه":"پرسش بعدی";$("next").classList.toggle("gold",index===questions.length-1)}
+function moveNext(){if(answers[index]===null){alert("برای ادامه، یکی از گزینه‌ها را انتخاب کن.");return}if(index<questions.length-1){index++;render()}else finish()}
+function finish(){if(answers.some(x=>x===null)){let first=answers.indexOf(null);index=first;render();alert("هنوز به همه‌ی پرسش‌ها پاسخ نداده‌ای. پاسخ‌های خالی را کامل کن.");return}
+let correct=0;questions.forEach((q,i)=>{if(order[i][answers[i]].correct)correct++});let pct=Math.round(correct/questions.length*100);
+$("quiz").classList.add("hidden");$("result").classList.remove("hidden");$("reportName").textContent=student+ (classroom?" | "+classroom:"");$("score").textContent=fa(correct)+" از "+fa(questions.length)+"  •  "+fa(pct)+"٪";$("correctN").textContent=fa(correct);$("wrongN").textContent=fa(questions.length-correct);
+$("gradeText").textContent=pct>=90?"عالی! تسلط بسیار خوبی داری 🌟":pct>=75?"خیلی خوب! با کمی تمرین بهتر هم می‌شوی 🌷":pct>=50?"تلاش خوبی داشتی؛ چند مهارت نیاز به تمرین بیشتر دارد.":"با تمرین مرحله‌به‌مرحله می‌توانی پیشرفت کنی. ناامید نشو! 🌱";
+reportGroup("skillReport",q=>q.s);reportGroup("lessonReport",q=>"درس "+fa(q.l));
+let skills=[...new Set(questions.map(q=>q.s))].map(s=>({name:s,total:questions.filter(q=>q.s===s).length,got:questions.filter((q,i)=>q.s===s&&order[i][answers[i]].correct).length})).sort((a,b)=>(b.got/b.total)-(a.got/a.total));
+let strengths=skills.filter(x=>x.got/x.total>=.75), needs=skills.filter(x=>x.got/x.total<.75);
+$("feedback").innerHTML=(strengths.length?`<p class="good"><b>نقاط قوت:</b> ${strengths.map(x=>x.name).join("، ")}.</p>`:"<p>برای تثبیت مهارت‌ها، مرور همه‌ی بخش‌ها مفید است.</p>")+(needs.length?`<p class="weak"><b>نیازمند تمرین:</b> ${needs.map(x=>x.name).join("، ")}.</p><p><b>پیشنهاد تمرین:</b> از روی متن درس، واژه‌ها را با دقت رونویسی کن؛ با هر واژه یک جمله‌ی کوتاه بساز و جمله‌ها را از نظر کامل بودن و نشانه‌ی پایان بررسی کن.</p>`:`<p class="good">در مهارت‌های سنجیده‌شده عملکرد خوبی داشتی. برای حفظ این توانایی‌ها، تمرین نوشتن جمله‌های تازه را ادامه بده.</p>`);
+}
+function reportGroup(id,fn){let groups=[...new Set(questions.map(fn))];$(id).innerHTML=groups.map(g=>{let list=questions.map((q,i)=>({q,i})).filter(x=>fn(x.q)===g);let got=list.filter(x=>order[x.i][answers[x.i]].correct).length;let pct=Math.round(got/list.length*100);return `<div class="barline"><span>${g}</span><div class="bar"><i style="width:${pct}%"></i></div><b>${fa(got)}/${fa(list.length)}</b></div>`}).join("")}
+$("begin").onclick=begin;$("prev").onclick=()=>{if(index>0){index--;render()}};$("next").onclick=moveNext;
+$("pdf").onclick=()=>window.print();$("again").onclick=()=>{answers=Array(questions.length).fill(null);index=0;order=[];$("result").classList.add("hidden");$("start").classList.remove("hidden");$("student").value=student;$("classroom").value=classroom};
+</script>
+</body></html>
